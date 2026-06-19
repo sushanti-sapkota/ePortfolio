@@ -1,0 +1,110 @@
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+}
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.header h1 {
+  color: #2c3e50;
+  font-size: 1.8em;
+  margin-bottom: 8px;
+}
+.header p {
+  color: #888;
+  font-size: 0.95em;
+}
+.input-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+.btn-add {
+  padding: 12px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-add:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+.task-list {
+  list-style-type: none;
+  max-height: 500px;
+  overflow-y: auto;
+}
+li {
+  margin: 10px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+li:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+span {
+  flex: 1;
+  color: #333;
+  word-break: break-word;
+}
+.done {
+  text-decoration: line-through;
+  color: #888;
+  opacity: 0.6;
+}
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+}
+.delete-btn:hover {
+  background: #c82333;
+}

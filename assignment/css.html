@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS | Sushanti's ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assignment-shared.css" />
+  <style>
+    /* ===== BOX MODEL DEMO ===== */
+    .box-model-demo {
+      background: rgba(79,117,102,0.08);
+      border: 2px dashed var(--accent-blue);
+      padding: 24px;
+      margin: 10px auto;
+      width: fit-content;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .box-model-demo .content-box {
+      background: rgba(79,117,102,0.18);
+      border: 2px solid var(--accent-blue);
+      padding: 12px 24px;
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .box-label { font-size: 0.7rem; color: var(--accent-cyan); margin-bottom: 4px; }
+
+    /* ===== FLEXBOX DEMO ===== */
+    .flex-demo {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .flex-item {
+      background: var(--accent-gradient);
+      color: var(--text-primary);
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .flex-item.tall { padding: 1.4rem 1.2rem; }
+
+    /* ===== GRID DEMO ===== */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+    .grid-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .grid-item.span-2 { grid-column: span 2; color: var(--accent-blue); border-color: var(--accent-blue); }
+
+    /* ===== ANIMATION DEMO ===== */
+    .anim-demo {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .anim-box {
+      width: 70px; height: 70px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .anim-spin { background: rgba(79,117,102,0.18); border: 2px solid var(--accent-blue); animation: spin 3s linear infinite; }
+    .anim-pulse { background: rgba(196,109,79,0.16); border: 2px solid var(--accent-cyan); animation: demo-pulse 1.5s ease-in-out infinite; }
+    .anim-bounce { background: rgba(192,132,252,0.2); border: 2px solid #c084fc; animation: bounce 1s ease infinite; }
+    .anim-fade { background: rgba(134,239,172,0.2); border: 2px solid #86efac; animation: fade-loop 2s ease-in-out infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes demo-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+    @keyframes fade-loop { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    /* ===== VARIABLE DEMO ===== */
+    .var-demo {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .color-swatch {
+      width: 60px; height: 60px;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-end;
+      padding: 4px;
+    }
+    .swatch-label { font-size: 0.6rem; color: var(--text-primary); font-weight: 600; text-shadow: 0 0 4px rgba(0,0,0,0.2); }
+    /* Color swatch variants for demo */
+    .swatch-bg { background: var(--bg-primary) !important; }
+    .swatch-card { background: var(--bg-card) !important; }
+    .swatch-blue { background: var(--accent-blue) !important; }
+    .swatch-cyan { background: var(--accent-cyan) !important; }
+    .swatch-muted { background: var(--text-secondary) !important; }
+    .swatch-text { background: var(--text-primary) !important; }
+    [data-theme="light"] .swatch-label { text-shadow: 0 0 2px rgba(255,255,255,0.5); }
+    /* Box model demo wrapper */
+    .box-demo-wrapper { text-align: center; }
+    /* Animation demo caption */
+    .anim-demo-caption { text-align: center; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.8rem; }
+
+    /* ===== PSEUDO DEMO ===== */
+    .pseudo-btn {
+      padding: 0.6rem 1.4rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .pseudo-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .pseudo-btn:hover { border-color: var(--accent-blue); color: white; transform: translateY(-2px); box-shadow: var(--glow); }
+    .pseudo-btn:hover::before { opacity: 1; }
+    .pseudo-btn span { position: relative; z-index: 1; }
+
+    .pseudo-link { color: var(--accent-blue); text-decoration: none; position: relative; font-weight: 500; }
+    .pseudo-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--accent-gradient); transition: width 0.3s; border-radius: 2px; }
+    .pseudo-link:hover::after { width: 100%; }
+    
+    /* Pseudo-element demo flex layout */
+    .pseudo-demo-flex { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body data-section="css">
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="../index.html" class="back-btn">← Back</a>
+      <span class="page-breadcrumb">ePortfolio / <span>CSS</span></span>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <div class="hero-badge">Section 3</div>
+    <h1><span class="gradient">CSS</span> — Cascading Style Sheets</h1>
+    <p class="lead">CSS transforms raw HTML structure into visually engaging, responsive designs through selectors, properties, layout systems, and animations.</p>
+  </div>
+
+  <div class="page-content">
+
+    <!-- What is CSS -->
+    <div class="content-card fade-in fade-in-1">
+      <h2> What is CSS?</h2>
+      <p>
+        CSS (Cascading Style Sheets) is the language used to describe the presentation of an HTML document.
+        While HTML provides structure, CSS controls <strong>layout, colours, fonts, spacing, animations</strong>,
+        and how a page responds to different screen sizes.
+      </p>
+      <div class="info-box">
+        <strong>"Cascading"</strong> means styles flow down from parent to child elements, and when
+        multiple rules target the same element, specificity and order determine which one wins.
+      </div>
+    </div>
+
+    <!-- Selectors -->
+    <div class="content-card fade-in fade-in-2">
+      <h2> CSS Selectors</h2>
+      <p>Selectors target HTML elements so styles can be applied to them.</p>
+      <pre><span class="token-comment">/* Element selector */</span>
+<span class="token-selector">h1</span> <span class="token-punct">{</span> <span class="token-property">color</span>: <span class="token-value">navy</span>; <span class="token-punct">}</span>
+
+<span class="token-comment">/* Class selector */</span>
+<span class="token-selector">.card</span> <span class="token-punct">{</span> <span class="token-property">padding</span>: <span class="token-value">1rem</span>; <span class="token-punct">}</span>
+
+<span class="token-comment">/* ID selector */</span>
+<span class="token-selector">#hero</span> <span class="token-punct">{</span> <span class="token-property">min-height</span>: <span class="token-value">100vh</span>; <span class="token-punct">}</span>
+
+<span class="token-comment">/* Descendant selector */</span>
+<span class="token-selector">nav a</span> <span class="token-punct">{</span> <span class="token-property">text-decoration</span>: <span class="token-value">none</span>; <span class="token-punct">}</span>
+
+<span class="token-comment">/* Pseudo-class */</span>
+<span class="token-selector">button:hover</span> <span class="token-punct">{</span> <span class="token-property">opacity</span>: <span class="token-value">0.8</span>; <span class="token-punct">}</span>
+
+<span class="token-comment">/* Pseudo-element */</span>
+<span class="token-selector">p::first-letter</span> <span class="token-punct">{</span> <span class="token-property">font-size</span>: <span class="token-value">2em</span>; <span class="token-punct">}</span></pre>
+
+      <div class="demo-box">
+        <div class="demo-label">Pseudo-class & Pseudo-element Demo</div>
+        <div class="pseudo-demo-flex">
+          <button class="pseudo-btn"><span>Hover Me</span></button>
+          <a href="#" class="pseudo-link" onclick="return false;">Hover this link</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box Model -->
+    <div class="content-card fade-in fade-in-3">
+      <h2> The CSS Box Model</h2>
+      <p>Every HTML element is a rectangular box. The box model defines how its space is calculated using four layers.</p>
+      <div class="demo-box">
+        <div class="demo-label">Box Model Diagram</div>
+        <div class="box-demo-wrapper">
+          <div class="box-label">margin (outside spacing)</div>
+          <div class="box-model-demo">
+            <div class="box-label">padding (inside spacing)</div>
+            <div class="content-box">Content</div>
+          </div>
+          <div class="box-label">border (outline)</div>
+        </div>
+      </div>
+      <pre><span class="token-selector">.element</span> <span class="token-punct">{</span>
+  <span class="token-property">margin</span>: <span class="token-value">16px</span>;      <span class="token-comment">/* outside — pushes other elements away */</span>
+  <span class="token-property">border</span>: <span class="token-value">2px solid blue</span>; <span class="token-comment">/* visible border around the element */</span>
+  <span class="token-property">padding</span>: <span class="token-value">12px</span>;     <span class="token-comment">/* inside — space between border and content */</span>
+  <span class="token-property">width</span>: <span class="token-value">200px</span>;       <span class="token-comment">/* width of the content area */</span>
+<span class="token-punct">}</span></pre>
+    </div>
+
+    <!-- Flexbox -->
+    <div class="content-card fade-in fade-in-4">
+      <h2>Flexbox Layout</h2>
+      <p>Flexbox is a one-dimensional layout system for arranging items in rows or columns with powerful alignment control.</p>
+      <pre><span class="token-selector">.container</span> <span class="token-punct">{</span>
+  <span class="token-property">display</span>: <span class="token-value">flex</span>;
+  <span class="token-property">justify-content</span>: <span class="token-value">center</span>;  <span class="token-comment">/* horizontal alignment */</span>
+  <span class="token-property">align-items</span>: <span class="token-value">center</span>;      <span class="token-comment">/* vertical alignment */</span>
+  <span class="token-property">gap</span>: <span class="token-value">1rem</span>;               <span class="token-comment">/* space between items */</span>
+  <span class="token-property">flex-wrap</span>: <span class="token-value">wrap</span>;          <span class="token-comment">/* wrap to next line if needed */</span>
+<span class="token-punct">}</span></pre>
+      <div class="demo-box">
+        <div class="demo-label">Flexbox Demo</div>
+        <div class="flex-demo">
+          <div class="flex-item">Item 1</div>
+          <div class="flex-item tall">Item 2 (taller)</div>
+          <div class="flex-item">Item 3</div>
+          <div class="flex-item">Item 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="content-card fade-in fade-in-5">
+      <h2> CSS Grid Layout</h2>
+      <p>CSS Grid is a two-dimensional layout system, perfect for building complex page layouts with rows <em>and</em> columns.</p>
+      <pre><span class="token-selector">.grid</span> <span class="token-punct">{</span>
+  <span class="token-property">display</span>: <span class="token-value">grid</span>;
+  <span class="token-property">grid-template-columns</span>: <span class="token-value">repeat(3, 1fr)</span>; <span class="token-comment">/* 3 equal columns */</span>
+  <span class="token-property">gap</span>: <span class="token-value">1rem</span>;
+<span class="token-punct">}</span>
+
+<span class="token-selector">.span-two</span> <span class="token-punct">{</span>
+  <span class="token-property">grid-column</span>: <span class="token-value">span 2</span>; <span class="token-comment">/* occupies 2 columns */</span>
+<span class="token-punct">}</span></pre>
+      <div class="demo-box">
+        <div class="demo-label">Grid Demo</div>
+        <div class="grid-demo">
+          <div class="grid-item">Cell 1</div>
+          <div class="grid-item">Cell 2</div>
+          <div class="grid-item">Cell 3</div>
+          <div class="grid-item span-2">Cell 4 (spans 2 columns)</div>
+          <div class="grid-item">Cell 5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animations -->
+    <div class="content-card fade-in fade-in-1">
+      <h2> CSS Animations & Transitions</h2>
+      <p>CSS can animate elements using <code>@keyframes</code> for multi-step animations and <code>transition</code> for smooth state changes.</p>
+      <pre><span class="token-selector">@keyframes spin</span> <span class="token-punct">{</span>
+  <span class="token-selector">to</span> <span class="token-punct">{</span> <span class="token-property">transform</span>: <span class="token-value">rotate(360deg)</span>; <span class="token-punct">}</span>
+<span class="token-punct">}</span>
+
+<span class="token-selector">.spinner</span> <span class="token-punct">{</span>
+  <span class="token-property">animation</span>: <span class="token-value">spin 2s linear infinite</span>;
+<span class="token-punct">}</span>
+
+<span class="token-selector">.btn</span> <span class="token-punct">{</span>
+  <span class="token-property">transition</span>: <span class="token-value">all 0.3s ease</span>; <span class="token-comment">/* smooth on hover changes */</span>
+<span class="token-punct">}</span></pre>
+
+      <div class="demo-box">
+        <div class="demo-label">Animation Demo</div>
+        <div class="anim-demo">
+          <div class="anim-box anim-spin" title="@keyframes spin">Spin</div>
+          <div class="anim-box anim-pulse" title="@keyframes pulse">Pulse</div>
+          <div class="anim-box anim-bounce" title="@keyframes bounce"></div>
+          <div class="anim-box anim-fade" title="@keyframes fade"></div>
+        </div>
+        <p class="anim-demo-caption">
+          Spin &nbsp;·&nbsp; Pulse &nbsp;·&nbsp; Bounce &nbsp;·&nbsp; Fade
+        </p>
+      </div>
+    </div>
+
+    <!-- Custom Properties -->
+    <div class="content-card fade-in fade-in-2">
+      <h2> CSS Custom Properties (Variables)</h2>
+      <p>CSS variables allow you to store values and reuse them throughout your stylesheet — perfect for theming.</p>
+      <pre><span class="token-selector">:root</span> <span class="token-punct">{</span>
+  <span class="token-property">--color-primary</span>: <span class="token-value">#4F7566</span>;
+  <span class="token-property">--color-secondary</span>: <span class="token-value">#C46D4F</span>;
+  <span class="token-property">--spacing-md</span>: <span class="token-value">1rem</span>;
+<span class="token-punct">}</span>
+
+<span class="token-selector">.button</span> <span class="token-punct">{</span>
+  <span class="token-property">background</span>: <span class="token-value">var(--color-primary)</span>;
+  <span class="token-property">padding</span>: <span class="token-value">var(--spacing-md)</span>;
+<span class="token-punct">}</span></pre>
+      <div class="demo-box">
+        <div class="demo-label">This site's colour palette (from CSS variables)</div>
+        <div class="var-demo">
+          <div class="color-swatch swatch-bg"><span class="swatch-label">--bg</span></div>
+          <div class="color-swatch swatch-card"><span class="swatch-label">--card</span></div>
+          <div class="color-swatch swatch-blue"><span class="swatch-label">--blue</span></div>
+          <div class="color-swatch swatch-cyan"><span class="swatch-label">--cyan</span></div>
+          <div class="color-swatch swatch-muted"><span class="swatch-label">--muted</span></div>
+          <div class="color-swatch swatch-text"><span class="swatch-label">--text</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Demo Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>View Live Demo</h3>
+      <p>Check out the complete Profile Card project showcasing CSS styling and design:</p>
+      <a href="../examples/CSS/index.html" target="_blank" class="doc-button">Open Live Demo</a>
+    </div>
+  </div>
+
+  <!-- Documentation Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>Documentation</h3>
+      <p>Access the complete CSS documentation to review all concepts covered in this section.</p>
+      <a href="../PDFs/CSS.pdf" target="_blank" class="doc-button">Open Documentation</a>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>&nbsp; 2026© sushanti sapkota &nbsp;|&nbsp;
+      <a href="../index.html">← Back to Portfolio</a>
+    </p>
+  </footer>
+
+  <script src="assignment-shared.js"></script>
+</body>
+</html>

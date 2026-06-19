@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style_TDL.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✓ My To-Do List</h1>
+      <p>Organize your tasks and boost productivity</p>
+    </div>
+
+    <div class="input-container">
+      <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off">
+      <button onclick="addTask()" class="btn-add">Add Task</button>
+    </div>
+
+    <ul id="taskList" class="task-list"></ul>
+  </div>
+
+  <script src="script_TDL.js"></script>
+</body>
+</html>

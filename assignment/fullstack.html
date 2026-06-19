@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Stack Development | Sushanti's ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assignment-shared.css" />
+</head>
+<body data-section="fullstack">
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="../index.html" class="back-btn">← Back</a>
+      <span class="page-breadcrumb">ePortfolio / <span>Full Stack Development</span></span>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <div class="hero-badge">Section 1</div>
+    <h1>What is <span class="gradient">Full Stack Development?</span></h1>
+    <p class="lead">An overview of the full stack — what it means, why it matters, and how the different layers work together to build modern web applications.</p>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Definition -->
+    <div class="content-card fade-in fade-in-1">
+      <h2> Definition</h2>
+      <p>
+        <strong>Full Stack Development</strong> refers to the practice of working on both the
+        <em>front-end</em> (client side) and the <em>back-end</em> (server side) of a web application.
+        A full stack developer is skilled in all layers of the technology stack required to build a
+        complete, working web product.
+      </p>
+      <div class="info-box">
+        <strong>Stack</strong> refers to the set of technologies — programming languages, frameworks,
+        databases, and tools — used to build a web application from top to bottom.
+      </div>
+      <p>
+        The term emerged as web applications grew in complexity, requiring developers who could
+        understand and contribute to every layer — from designing user interfaces to configuring
+        servers and managing databases.
+      </p>
+    </div>
+
+    <!-- The Three Layers -->
+    <div class="content-card fade-in fade-in-2">
+      <h2> The Three Layers of the Stack</h2>
+
+      <h3>1. Front-End (Client Side)</h3>
+      <p>
+        The front-end is everything the user sees and interacts with in their browser.
+        It is responsible for the visual presentation and user experience of the application.
+      </p>
+      <ul>
+        <li><strong>HTML</strong> — Structures the content and layout of the page</li>
+        <li><strong>CSS</strong> — Styles and visually designs the page</li>
+        <li><strong>JavaScript</strong> — Adds interactivity and dynamic behaviour</li>
+        <li><strong>Frameworks</strong> — React, Vue, Angular for complex UIs</li>
+      </ul>
+
+      <h3>2. Back-End (Server Side)</h3>
+      <p>
+        The back-end handles business logic, data processing, authentication, and serves
+        data to the front-end via APIs.
+      </p>
+      <ul>
+        <li><strong>Languages</strong> — Node.js, Python, PHP, Ruby, Java</li>
+        <li><strong>Frameworks</strong> — Express, Django, Laravel, Spring</li>
+        <li><strong>APIs</strong> — RESTful or GraphQL interfaces for data exchange</li>
+      </ul>
+
+      <h3>3. Database (Data Layer)</h3>
+      <p>
+        The database stores, organises, and retrieves the application's data persistently.
+      </p>
+      <ul>
+        <li><strong>SQL</strong> — MySQL, PostgreSQL (structured/relational data)</li>
+        <li><strong>NoSQL</strong> — MongoDB, Firebase (flexible, document-based data)</li>
+      </ul>
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="content-card fade-in fade-in-3">
+      <h2>Spin How It All Works Together</h2>
+      <p>Here is a simplified architecture of how a request flows through the full stack:</p>
+      <div class="demo-box">
+        <div class="demo-label">Architecture Flow</div>
+        <pre style="text-align:center;"><span class="token-comment">Browser (client)
+HTML + CSS + JavaScript
+        ↓ HTTP request
+Web server (back end)
+Routes, APIs, validation, business logic
+        ↓ database query
+Database
+Stores and returns application data</span></pre>
+      </div>
+    </div>
+
+    <!-- Popular Stacks -->
+    <div class="content-card fade-in fade-in-4">
+      <h2> Popular Technology Stacks</h2>
+      <div class="two-col">
+        <div>
+          <h3>MEAN Stack</h3>
+          <ul>
+            <li>MongoDB (Database)</li>
+            <li>Express.js (Back-end)</li>
+            <li>Angular (Front-end)</li>
+            <li>Node.js (Runtime)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>MERN Stack</h3>
+          <ul>
+            <li>MongoDB (Database)</li>
+            <li>Express.js (Back-end)</li>
+            <li>React (Front-end)</li>
+            <li>Node.js (Runtime)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>LAMP Stack</h3>
+          <ul>
+            <li>Linux (Operating System)</li>
+            <li>Apache (Web Server)</li>
+            <li>MySQL (Database)</li>
+            <li>PHP (Back-end language)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>JAMstack</h3>
+          <ul>
+            <li>JavaScript (Client logic)</li>
+            <li>APIs (Server interactions)</li>
+            <li>Markup (Pre-built HTML)</li>
+            <li>CDN (Global delivery)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why it Matters -->
+    <div class="content-card fade-in fade-in-5">
+      <h2>Why Full Stack Matters</h2>
+      <p>
+        Full stack developers are highly valued in the industry because they can:
+      </p>
+      <ul>
+        <li>Build complete applications from start to finish independently</li>
+        <li>Communicate effectively across front-end, back-end, and DevOps teams</li>
+        <li>Prototype quickly without relying on multiple specialists</li>
+        <li>Understand the entire system, making debugging and optimisation easier</li>
+        <li>Adapt to different project needs and wear multiple hats in smaller teams</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Documentation Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>📄 Documentation</h3>
+      <p>Access the complete Full Stack Development documentation to review all concepts covered in this section.</p>
+      <a href="../PDFs/FullStack.pdf" target="_blank" class="doc-button">Open Documentation</a>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>Sushanti's ePortfolio &nbsp;|&nbsp; 2026© sushanti sapkota &nbsp;|&nbsp;
+      <a href="../index.html">← Back to Portfolio</a>
+    </p>
+  </footer>
+
+  <script src="assignment-shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML | Sushanti's ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assignment-shared.css" />
+  <style>
+    /* Live Demo Styles */
+    .html-demo {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+    }
+    .html-demo h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .html-demo h2 { font-size: 1.2rem; font-weight: 600; color: var(--accent-blue); margin: 0.5rem 0; }
+    .html-demo p { color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .html-demo ul { color: var(--text-secondary); padding-left: 1.2rem; font-size: 0.9rem; }
+    .html-demo img { width: 120px; height: 80px; object-fit: cover; border-radius: 6px; }
+    .html-demo table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .html-demo th { background: rgba(79,117,102,0.14); color: var(--accent-blue); padding: 0.5rem 0.8rem; text-align: left; border: 1px solid var(--border); }
+    .html-demo td { padding: 0.5rem 0.8rem; border: 1px solid var(--border); color: var(--text-secondary); }
+    .html-demo form { display: flex; flex-direction: column; gap: 0.6rem; }
+    .html-demo label { font-size: 0.85rem; font-weight: 600; color: var(--accent-blue); }
+    .html-demo input, .html-demo select, .html-demo textarea {
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .html-demo input:focus, .html-demo textarea:focus { border-color: var(--accent-blue); }
+    .html-demo button {
+      padding: 0.5rem 1.2rem;
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      width: fit-content;
+    }
+    .html-demo blockquote {
+      border-left: 3px solid var(--accent-blue);
+      padding: 0.5rem 1rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      font-size: 0.9rem;
+      background: rgba(79,117,102,0.08);
+      border-radius: 0 6px 6px 0;
+    }
+  </style>
+</head>
+<body data-section="html">
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="../index.html" class="back-btn">← Back</a>
+      <span class="page-breadcrumb">ePortfolio / <span>HTML</span></span>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <div class="hero-badge">Section 2</div>
+    <h1><span class="gradient">HTML</span> — HyperText Markup Language</h1>
+    <p class="lead">HTML is the backbone of every web page. It defines structure, meaning, and content using a system of tags and elements.</p>
+  </div>
+
+  <div class="page-content">
+
+    <!-- What is HTML -->
+    <div class="content-card fade-in fade-in-1">
+      <h2> What is HTML?</h2>
+      <p>
+        HTML (HyperText Markup Language) is the standard language used to create and structure content on the web.
+        Every web page you visit is built on an HTML foundation. It tells the browser what content to display
+        and gives it meaning through <strong>semantic tags</strong>.
+      </p>
+      <div class="info-box">
+        <strong>Key Fact:</strong> HTML is not a programming language — it's a <em>markup language</em>.
+        It describes the structure of a document rather than performing logic or calculations.
+      </div>
+    </div>
+
+    <!-- Semantic HTML -->
+    <div class="content-card fade-in fade-in-2">
+      <h2> Semantic HTML5 Elements</h2>
+      <p>
+        HTML5 introduced semantic elements that describe the <em>meaning</em> of content rather than just
+        how it should look. This improves accessibility, SEO, and code readability.
+      </p>
+      <div class="two-col">
+        <div>
+          <h3>Structural Elements</h3>
+          <ul>
+            <li><code>&lt;header&gt;</code> — Page or section header</li>
+            <li><code>&lt;nav&gt;</code> — Navigation links</li>
+            <li><code>&lt;main&gt;</code> — Primary content</li>
+            <li><code>&lt;section&gt;</code> — Thematic grouping</li>
+            <li><code>&lt;article&gt;</code> — Self-contained content</li>
+            <li><code>&lt;aside&gt;</code> — Sidebar content</li>
+            <li><code>&lt;footer&gt;</code> — Page footer</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Text & Media Elements</h3>
+          <ul>
+            <li><code>&lt;h1&gt;–&lt;h6&gt;</code> — Headings hierarchy</li>
+            <li><code>&lt;p&gt;</code> — Paragraphs</li>
+            <li><code>&lt;figure&gt;</code> — Images with captions</li>
+            <li><code>&lt;time&gt;</code> — Date/time values</li>
+            <li><code>&lt;mark&gt;</code> — Highlighted text</li>
+            <li><code>&lt;blockquote&gt;</code> — Quoted content</li>
+            <li><code>&lt;details&gt;</code> — Expandable content</li>
+          </ul>
+        </div>
+      </div>
+
+      <pre><span class="token-tag">&lt;!-- Non-semantic (old way) --&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"header"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"nav"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"content"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+
+<span class="token-comment">&lt;!-- Semantic HTML5 (correct way) --&gt;</span>
+<span class="token-tag">&lt;header&gt;&lt;/header&gt;</span>
+<span class="token-tag">&lt;nav&gt;&lt;/nav&gt;</span>
+<span class="token-tag">&lt;main&gt;</span>
+  <span class="token-tag">&lt;section&gt;&lt;/section&gt;</span>
+  <span class="token-tag">&lt;article&gt;&lt;/article&gt;</span>
+<span class="token-tag">&lt;/main&gt;</span>
+<span class="token-tag">&lt;footer&gt;&lt;/footer&gt;</span></pre>
+    </div>
+
+    <!-- Live Demo: Page Structure -->
+    <div class="content-card fade-in fade-in-3">
+      <h2> Live Demo: Content Elements</h2>
+      <p>Here is a rendered example showing various HTML elements working together:</p>
+      <div class="demo-box">
+        <div class="demo-label">Live Rendered HTML</div>
+        <div class="html-demo">
+          <h1>My Web Page Title</h1>
+          <h2>About Section</h2>
+          <p>This is a paragraph demonstrating the <strong>&lt;p&gt;</strong>, <strong>&lt;h1&gt;</strong>, and <strong>&lt;h2&gt;</strong> tags working together.</p>
+          <blockquote>"The web is for everyone." — Tim Berners-Lee</blockquote>
+          <ul>
+            <li>First list item using <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code></li>
+            <li>Second list item</li>
+            <li>Third list item</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML Tables -->
+    <div class="content-card fade-in fade-in-4">
+      <h2> HTML Tables</h2>
+      <p>Tables are used to display structured, tabular data using rows and columns.</p>
+      <pre><span class="token-tag">&lt;table&gt;</span>
+  <span class="token-tag">&lt;thead&gt;</span>
+    <span class="token-tag">&lt;tr&gt;</span>
+      <span class="token-tag">&lt;th&gt;</span>Name<span class="token-tag">&lt;/th&gt;</span>
+      <span class="token-tag">&lt;th&gt;</span>Grade<span class="token-tag">&lt;/th&gt;</span>
+    <span class="token-tag">&lt;/tr&gt;</span>
+  <span class="token-tag">&lt;/thead&gt;</span>
+  <span class="token-tag">&lt;tbody&gt;</span>
+    <span class="token-tag">&lt;tr&gt;</span>
+      <span class="token-tag">&lt;td&gt;</span>Sushanti<span class="token-tag">&lt;/td&gt;</span>
+      <span class="token-tag">&lt;td&gt;</span>A<span class="token-tag">&lt;/td&gt;</span>
+    <span class="token-tag">&lt;/tr&gt;</span>
+  <span class="token-tag">&lt;/tbody&gt;</span>
+<span class="token-tag">&lt;/table&gt;</span></pre>
+
+      <div class="demo-box">
+        <div class="demo-label">Rendered Table</div>
+        <div class="html-demo">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Topic</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Web Dev</td><td>HTML</td><td>Complete ✓</td></tr>
+              <tr><td>Web Dev</td><td>CSS</td><td>Complete ✓</td></tr>
+              <tr><td>Web Dev</td><td>Bootstrap</td><td>Complete ✓</td></tr>
+              <tr><td>Web Dev</td><td>JavaScript</td><td>Complete ✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML Forms -->
+    <div class="content-card fade-in fade-in-5">
+      <h2> HTML Forms</h2>
+      <p>Forms collect user input. The <code>&lt;form&gt;</code> element wraps various input types and controls.</p>
+
+      <pre><span class="token-tag">&lt;form&gt;</span>
+  <span class="token-tag">&lt;label</span> <span class="token-attr">for</span>=<span class="token-val">"name"</span><span class="token-tag">&gt;</span>Name:<span class="token-tag">&lt;/label&gt;</span>
+  <span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"text"</span> <span class="token-attr">id</span>=<span class="token-val">"name"</span> <span class="token-attr">placeholder</span>=<span class="token-val">"Your name"</span><span class="token-tag">&gt;</span>
+
+  <span class="token-tag">&lt;label</span> <span class="token-attr">for</span>=<span class="token-val">"email"</span><span class="token-tag">&gt;</span>Email:<span class="token-tag">&lt;/label&gt;</span>
+  <span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"email"</span> <span class="token-attr">id</span>=<span class="token-val">"email"</span> <span class="token-attr">required</span><span class="token-tag">&gt;</span>
+
+  <span class="token-tag">&lt;button</span> <span class="token-attr">type</span>=<span class="token-val">"submit"</span><span class="token-tag">&gt;</span>Submit<span class="token-tag">&lt;/button&gt;</span>
+<span class="token-tag">&lt;/form&gt;</span></pre>
+
+      <div class="demo-box">
+        <div class="demo-label">Live Form Demo</div>
+        <div class="html-demo">
+          <form onsubmit="event.preventDefault(); document.getElementById('formMsg').textContent='Complete Form submitted!'">
+            <label for="demoName">Your Name</label>
+            <input type="text" id="demoName" placeholder="Enter your name" />
+            <label for="demoEmail">Email Address</label>
+            <input type="email" id="demoEmail" placeholder="you@example.com" />
+            <label for="demoMsg">Message</label>
+            <textarea id="demoMsg" rows="2" placeholder="Type a message..."></textarea>
+            <button type="submit">Submit Form</button>
+            <p id="formMsg" style="color:var(--accent-cyan);font-size:0.85rem;margin-top:0.3rem;"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">&lt;input&gt;</span>
+        <span class="tag">&lt;textarea&gt;</span>
+        <span class="tag">&lt;select&gt;</span>
+        <span class="tag">&lt;button&gt;</span>
+        <span class="tag">&lt;label&gt;</span>
+        <span class="tag">&lt;fieldset&gt;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Demo Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>View Live Demo</h3>
+      <p>Check out the complete Personal CV project built with semantic HTML:</p>
+      <a href="../examples/HTML/index.html" target="_blank" class="doc-button">Open Live Demo</a>
+    </div>
+  </div>
+
+  <!-- Documentation Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>Documentation</h3>
+      <p>Access the complete HTML documentation to review all concepts covered in this section.</p>
+      <a href="../PDFs/HTML.pdf" target="_blank" class="doc-button">Open Documentation</a>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>&nbsp; 2026© sushanti sapkota &nbsp;|&nbsp;
+      <a href="../index.html">← Back to Portfolio</a>
+    </p>
+  </footer>
+
+  <script src="assignment-shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushanti | Full Stack Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <a href="#home" class="nav-logo">Sushanti</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="assignment/fullstack.html">Fullstack</a></li>
+      <li><a href="assignment/html.html">HTML</a></li>
+      <li><a href="assignment/css.html">CSS</a></li>
+      <li><a href="assignment/bootstrap.html">Bootstrap</a></li>
+      <li><a href="assignment/js.html">JavaScript</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div class="theme-toggle-wrapper">
+        <span class="theme-icon" id="themeIcon">Light</span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO / HOME ===== -->
+  <section id="home">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-name">
+        Hi, I'm <span class="gradient-text">Sushanti</span>
+      </h1>
+      <p class="hero-title typed-text" id="typedText"></p>
+      <p class="hero-desc">
+        I am learning how the front end and back end of the web fit together.
+        This portfolio brings together my web development projects, live demos, and the practical skills I am developing as I build more confidence with code.
+      </p>
+      <div class="hero-actions">
+        <a href="assignment/fullstack.html" class="btn-primary">View More ↓</a>
+        <a href="#about" class="btn-outline">About Me</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="mouse"><div class="wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Who I Am</p>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-avatar-wrapper reveal">
+        <div class="avatar-container">
+          <img src="img/profile.jpg" alt="Sushanti Sapkota" class="profile-image">
+        </div>
+      </div>
+
+      <div class="about-text reveal reveal-delay-2">
+        <h3>Full Stack Development Student</h3>
+        <p>
+          Hi, I'm Sushanti Sapkota. I am a full stack development student, still learning step by step and trying to understand how good websites are planned, built, and improved.
+          I like working through practical examples because they make the theory feel real.
+        </p>
+        <p>
+          This ePortfolio shows what I have covered in HTML, CSS, Bootstrap, JavaScript, and the wider full stack development process.
+          It is a snapshot of where I am now, with room to keep improving as I learn more.
+        </p>
+        <div class="about-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Bootstrap 5</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Web Accessibility</span>
+          <span class="tag">Git</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>
+     <strong>Sushanti Sapkota</strong> &nbsp;|&nbsp;
+      <a href="#home">Back to Top</a>
+    </p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

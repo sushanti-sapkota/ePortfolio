@@ -1,0 +1,438 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript | Sushanti's ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assignment-shared.css" />
+  <style>
+    /* ===== Interactive Demo Styles ===== */
+    .js-btn {
+      padding: 0.6rem 1.4rem;
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .js-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .js-btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent-blue);
+      color: var(--accent-blue);
+    }
+    .js-btn-outline:hover { background: rgba(79,117,102,0.1); }
+
+    .output-box {
+      background: #151310;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      min-height: 48px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #86efac;
+      margin-top: 0.8rem;
+    }
+
+    /* Counter Demo */
+    .counter-display {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      line-height: 1;
+      margin: 0.5rem 0;
+      transition: transform 0.15s ease;
+    }
+
+    /* Colour Box Demo */
+    .colour-box {
+      width: 100%;
+      height: 80px;
+      border-radius: 10px;
+      background: var(--accent-blue);
+      transition: background 0.4s ease, transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* Todo List */
+    #todoList {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0;
+    }
+    #todoList li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      animation: slideIn 0.25s ease;
+    }
+    #todoList li.done { text-decoration: line-through; opacity: 0.5; }
+    #todoList li .del-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #f87171;
+      font-size: 0.9rem;
+      padding: 0;
+      transition: transform 0.15s;
+    }
+    #todoList li .del-btn:hover { transform: scale(1.2); }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+    .todo-input-row { display: flex; gap: 0.6rem; }
+    .todo-input {
+      flex: 1;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .todo-input:focus { border-color: var(--accent-blue); }
+
+    /* Quiz Demo */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 0.4rem;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--accent-blue); background: rgba(79,117,102,0.08); }
+    .quiz-option.correct { border-color: #86efac; background: rgba(134,239,172,0.12); color: #86efac; }
+    .quiz-option.wrong   { border-color: #f87171; background: rgba(248,113,113,0.1); color: #f87171; }
+    .quiz-result { font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem; min-height: 1.2rem; }
+  </style>
+</head>
+<body data-section="javascript">
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="../index.html" class="back-btn">← Back</a>
+      <span class="page-breadcrumb">ePortfolio / <span>JavaScript</span></span>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <div class="hero-badge">Section 5</div>
+    <h1><span class="gradient">JavaScript</span> — Making the Web Interactive</h1>
+    <p class="lead">JavaScript is the programming language of the web. It makes pages dynamic — responding to user actions, manipulating content, and communicating with servers in real time.</p>
+  </div>
+
+  <div class="page-content">
+
+    <!-- What is JS -->
+    <div class="content-card fade-in fade-in-1">
+      <h2> What is JavaScript?</h2>
+      <p>
+        JavaScript (JS) is a lightweight, interpreted programming language that runs directly in the browser.
+        It is the third pillar of web development alongside HTML (structure) and CSS (style) — JavaScript adds
+        <strong>behaviour and interactivity</strong>.
+      </p>
+      <div class="info-box">
+        <strong>ES6+ (ECMAScript 2015+)</strong> introduced major improvements: <code>let</code>/<code>const</code>,
+        arrow functions, template literals, destructuring, modules, async/await, and more.
+      </div>
+    </div>
+
+    <!-- Variables & Data Types -->
+    <div class="content-card fade-in fade-in-2">
+      <h2> Variables & Data Types</h2>
+      <pre><span class="token-comment">// Variable declarations</span>
+<span class="token-keyword">const</span> name = <span class="token-string">"Sushanti"</span>;      <span class="token-comment">// constant — cannot be reassigned</span>
+<span class="token-keyword">let</span>   age  = <span class="token-num">21</span>;            <span class="token-comment">// block-scoped variable</span>
+<span class="token-keyword">var</span>   old  = <span class="token-string">"avoid this"</span>;   <span class="token-comment">// function-scoped, old style</span>
+
+<span class="token-comment">// Data types</span>
+<span class="token-keyword">const</span> str    = <span class="token-string">"Hello"</span>;        <span class="token-comment">// String</span>
+<span class="token-keyword">const</span> num    = <span class="token-num">42</span>;             <span class="token-comment">// Number</span>
+<span class="token-keyword">const</span> bool   = <span class="token-keyword">true</span>;           <span class="token-comment">// Boolean</span>
+<span class="token-keyword">const</span> arr    = [<span class="token-num">1</span>, <span class="token-num">2</span>, <span class="token-num">3</span>];      <span class="token-comment">// Array</span>
+<span class="token-keyword">const</span> obj    = { key: <span class="token-string">"value"</span> };<span class="token-comment">// Object</span>
+<span class="token-keyword">const</span> empty  = <span class="token-keyword">null</span>;           <span class="token-comment">// Null</span>
+<span class="token-keyword">const</span> undef  = <span class="token-keyword">undefined</span>;      <span class="token-comment">// Undefined</span></pre>
+
+      <div class="demo-box">
+        <div class="demo-label">Try It</div>
+        <button class="js-btn" onclick="
+          const types = ['String: &quot;Sushanti&quot;', 'Number: 42', 'Boolean: true', 'Array: [1,2,3]', 'Object: {name:&quot;Sushanti&quot;}'];
+          document.getElementById('typesOut').textContent = types[Math.floor(Math.random()*types.length)];
+        ">Show Random Data Type</button>
+        <div class="output-box" id="typesOut">Click the button...</div>
+      </div>
+    </div>
+
+    <!-- Functions -->
+    <div class="content-card fade-in fade-in-3">
+      <h2> Functions</h2>
+      <p>Functions are reusable blocks of code. ES6 introduced cleaner arrow function syntax.</p>
+      <pre><span class="token-comment">// Traditional function</span>
+<span class="token-keyword">function</span> <span class="token-fn">greet</span>(name) {
+  <span class="token-keyword">return</span> <span class="token-string">`Hello, <span class="token-val">${name}</span>!`</span>;
+}
+
+<span class="token-comment">// Arrow function (ES6)</span>
+<span class="token-keyword">const</span> <span class="token-fn">greet</span> = (name) => <span class="token-string">`Hello, <span class="token-val">${name}</span>!`</span>;
+
+<span class="token-comment">// Default parameters</span>
+<span class="token-keyword">const</span> <span class="token-fn">add</span> = (a, b = <span class="token-num">10</span>) => a + b;
+<span class="token-fn">add</span>(<span class="token-num">5</span>);       <span class="token-comment">// → 15</span>
+<span class="token-fn">add</span>(<span class="token-num">5</span>, <span class="token-num">3</span>);    <span class="token-comment">// → 8</span></pre>
+    </div>
+
+    <!-- DOM Manipulation -->
+    <div class="content-card fade-in fade-in-4">
+      <h2> DOM Manipulation</h2>
+      <p>The DOM (Document Object Model) is a tree representation of your HTML. JavaScript can read, create, and modify DOM elements.</p>
+      <pre><span class="token-comment">// Select elements</span>
+<span class="token-keyword">const</span> el = document.<span class="token-fn">getElementById</span>(<span class="token-string">"myId"</span>);
+<span class="token-keyword">const</span> el = document.<span class="token-fn">querySelector</span>(<span class="token-string">".myClass"</span>);
+
+<span class="token-comment">// Change content</span>
+el.textContent = <span class="token-string">"New text"</span>;
+el.innerHTML   = <span class="token-string">"&lt;strong&gt;Bold&lt;/strong&gt;"</span>;
+
+<span class="token-comment">// Change styles</span>
+el.style.color      = <span class="token-string">"blue"</span>;
+el.style.display    = <span class="token-string">"none"</span>;
+el.classList.<span class="token-fn">add</span>(<span class="token-string">"active"</span>);
+el.classList.<span class="token-fn">toggle</span>(<span class="token-string">"hidden"</span>);
+
+<span class="token-comment">// Create new elements</span>
+<span class="token-keyword">const</span> div = document.<span class="token-fn">createElement</span>(<span class="token-string">"div"</span>);
+div.textContent = <span class="token-string">"New element!"</span>;
+document.body.<span class="token-fn">appendChild</span>(div);</pre>
+
+      <!-- Counter Demo -->
+      <div class="demo-box">
+        <div class="demo-label">Interactive Counter — DOM Manipulation Demo</div>
+        <div id="counterDisplay" class="counter-display">0</div>
+        <div style="display:flex;gap:0.6rem;justify-content:center;margin-top:0.5rem;">
+          <button class="js-btn js-btn-outline" onclick="changeCounter(-1)">− Decrease</button>
+          <button class="js-btn" onclick="changeCounter(0)">Reset</button>
+          <button class="js-btn" onclick="changeCounter(1)">+ Increase</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Events -->
+    <div class="content-card fade-in fade-in-5">
+      <h2> Events</h2>
+      <p>JavaScript listens for user actions using <strong>event listeners</strong>. Events fire when users click, type, hover, submit, and more.</p>
+      <pre><span class="token-comment">// Adding an event listener</span>
+<span class="token-keyword">const</span> btn = document.<span class="token-fn">querySelector</span>(<span class="token-string">"#myBtn"</span>);
+btn.<span class="token-fn">addEventListener</span>(<span class="token-string">"click"</span>, () => {
+  console.<span class="token-fn">log</span>(<span class="token-string">"Button clicked!"</span>);
+});
+
+<span class="token-comment">// Common events</span>
+element.<span class="token-fn">addEventListener</span>(<span class="token-string">"click"</span>,      handler);
+element.<span class="token-fn">addEventListener</span>(<span class="token-string">"input"</span>,      handler);
+element.<span class="token-fn">addEventListener</span>(<span class="token-string">"mouseover"</span>,  handler);
+element.<span class="token-fn">addEventListener</span>(<span class="token-string">"keydown"</span>,    handler);
+window.<span class="token-fn">addEventListener</span>(<span class="token-string">"scroll"</span>,    handler);</pre>
+
+      <!-- Colour Box Demo -->
+      <div class="demo-box">
+        <div class="demo-label">Click Event Demo — Colour Changer</div>
+        <div class="colour-box" id="colourBox" onclick="changeColour()">Click me!</div>
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.5rem;text-align:center;">Each click fires a click event that changes the background colour via JS</p>
+      </div>
+    </div>
+
+    <!-- To-Do List Demo -->
+    <div class="content-card fade-in fade-in-1">
+      <h2> Interactive Demo — To-Do List</h2>
+      <p>This live to-do list demonstrates: <strong>event listeners</strong>, <strong>DOM creation</strong>, <strong>arrays</strong>, and <strong>template literals</strong> working together.</p>
+
+      <div class="demo-box">
+        <div class="demo-label">Live To-Do App</div>
+        <div class="todo-input-row">
+          <input type="text" class="todo-input" id="todoInput" placeholder="Add a task..." onkeydown="if(event.key==='Enter') addTodo()" />
+          <button class="js-btn" onclick="addTodo()">Add</button>
+        </div>
+        <ul id="todoList"></ul>
+        <p id="todoEmpty" style="color:var(--text-secondary);font-size:0.83rem;text-align:center;margin-top:0.5rem;">No tasks yet — add one above!</p>
+      </div>
+
+      <pre><span class="token-comment">// Core logic behind the to-do list</span>
+<span class="token-keyword">function</span> <span class="token-fn">addTodo</span>() {
+  <span class="token-keyword">const</span> input = document.<span class="token-fn">getElementById</span>(<span class="token-string">"todoInput"</span>);
+  <span class="token-keyword">const</span> text  = input.value.<span class="token-fn">trim</span>();
+  <span class="token-keyword">if</span> (!text) <span class="token-keyword">return</span>;
+
+  <span class="token-keyword">const</span> li = document.<span class="token-fn">createElement</span>(<span class="token-string">"li"</span>);
+  li.innerHTML = <span class="token-string">`&lt;span onclick="this.parentElement.classList.toggle('done')"&gt;
+    <span class="token-val">${text}</span>&lt;/span&gt;
+    &lt;button class="del-btn" onclick="this.parentElement.remove()"&gt;x&lt;/button&gt;`</span>;
+
+  document.<span class="token-fn">getElementById</span>(<span class="token-string">"todoList"</span>).<span class="token-fn">appendChild</span>(li);
+  input.value = <span class="token-string">""</span>;
+}</pre>
+    </div>
+
+    <!-- Mini Quiz -->
+    <div class="content-card fade-in fade-in-2">
+      <h2> Knowledge Check — Mini Quiz</h2>
+      <p>Test your JavaScript knowledge with this interactive quiz — built entirely with JavaScript event handling!</p>
+      <div class="demo-box">
+        <div class="demo-label">Quiz Demo</div>
+        <p id="quizQuestion" style="font-weight:600;margin-bottom:0.8rem;color:var(--text-primary);"></p>
+        <div id="quizOptions"></div>
+        <p class="quiz-result" id="quizResult"></p>
+        <button class="js-btn" style="margin-top:0.6rem;" onclick="loadQuiz()">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Demo Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>View Live Demos</h3>
+      <p>Check out the interactive JavaScript projects:</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+        <a href="../examples/JAVASCRIPT/calculator.html" target="_blank" class="doc-button">Calculator</a>
+        <a href="../examples/JAVASCRIPT/To-Do-List.html" target="_blank" class="doc-button">To-Do List</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documentation Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>Documentation</h3>
+      <p>Access the complete JavaScript documentation to review all concepts covered in this section.</p>
+      <a href="../PDFs/JavaScript.pdf" target="_blank" class="doc-button">Open Documentation</a>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>&nbsp; 2026© sushanti sapkota &nbsp;|&nbsp;
+      <a href="../index.html">← Back to Portfolio</a>
+    </p>
+  </footer>
+
+  <script src="assignment-shared.js"></script>
+  <script>
+    // ===== Counter =====
+    let count = 0;
+    function changeCounter(dir) {
+      if (dir === 0) count = 0;
+      else count += dir;
+      const d = document.getElementById('counterDisplay');
+      d.textContent = count;
+      d.style.transform = 'scale(1.15)';
+      setTimeout(() => d.style.transform = 'scale(1)', 150);
+    }
+
+    // ===== Colour Changer =====
+    const colours = [
+      ['#4F7566','#C46D4F'], ['#8AB19F','#E09A78'],
+      ['#7C5E4A','#D2A679'], ['#6C8A7A','#B86048'],
+      ['#9A7A50','#F0C978']
+    ];
+    let colourIdx = 0;
+    function changeColour() {
+      colourIdx = (colourIdx + 1) % colours.length;
+      const [a, b] = colours[colourIdx];
+      const box = document.getElementById('colourBox');
+      box.style.background = `linear-gradient(135deg, ${a}, ${b})`;
+      box.textContent = `${a} → ${b}`;
+    }
+
+    // ===== To-Do =====
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      const empty = document.getElementById('todoEmpty');
+      if (!text) return;
+      empty.style.display = 'none';
+      const li = document.createElement('li');
+      li.innerHTML = `<span onclick="this.parentElement.classList.toggle('done')" style="cursor:pointer;flex:1;">[ ] ${text}</span>
+        <button class="del-btn" onclick="this.parentElement.remove();checkEmpty()">x</button>`;
+      document.getElementById('todoList').appendChild(li);
+      input.value = '';
+      input.focus();
+    }
+    function checkEmpty() {
+      const e = document.getElementById('todoEmpty');
+      if (!document.getElementById('todoList').children.length) e.style.display='block';
+    }
+
+    // ===== Quiz =====
+    const questions = [
+      { q: 'Which keyword creates a block-scoped variable in JS?', opts: ['var','let','function','class'], ans: 1 },
+      { q: 'What does DOM stand for?', opts: ['Document Object Model','Data Output Module','Design Object Method','Dynamic Object Map'], ans: 0 },
+      { q: 'Which method adds a new item to the end of an array?', opts: ['shift()','unshift()','push()','pop()'], ans: 2 },
+      { q: 'How do you select an element by its ID?', opts: ['querySelector(".id")','getElementById("id")','getElement("id")','selectById("id")'], ans: 1 },
+      { q: 'What is the output of: typeof "hello"?', opts: ['"string"','"text"','"char"','"undefined"'], ans: 0 },
+    ];
+    let qIdx = 0;
+    function loadQuiz() {
+      const q = questions[qIdx % questions.length];
+      qIdx++;
+      document.getElementById('quizQuestion').textContent = `Q${qIdx}: ${q.q}`;
+      document.getElementById('quizResult').textContent = '';
+      const optDiv = document.getElementById('quizOptions');
+      optDiv.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          Array.from(optDiv.querySelectorAll('.quiz-option')).forEach(b => b.disabled = true);
+          if (i === q.ans) {
+            btn.classList.add('correct');
+            document.getElementById('quizResult').innerHTML = '<span style="color:#86efac">Complete Correct!</span>';
+          } else {
+            btn.classList.add('wrong');
+            optDiv.querySelectorAll('.quiz-option')[q.ans].classList.add('correct');
+            document.getElementById('quizResult').innerHTML = '<span style="color:#f87171">Incorrect: Not quite — highlighted in green is correct.</span>';
+          }
+        };
+        optDiv.appendChild(btn);
+      });
+    }
+    loadQuiz();
+  </script>
+</body>
+</html>

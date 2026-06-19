@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap | Sushanti's ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assignment-shared.css" />
+  <style>
+    /* ===== BOOTSTRAP DEMO STYLES ===== */
+    .bs-grid-demo {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .bs-col {
+      background: var(--accent-gradient);
+      color: white;
+      padding: 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+    }
+
+    .bs-col-3 { grid-column: span 3; }
+    .bs-col-4 { grid-column: span 4; }
+    .bs-col-6 { grid-column: span 6; }
+    .bs-col-12 { grid-column: span 12; }
+
+    /* Utility Demo */
+    .utility-demo {
+      background: rgba(79,117,102,0.08);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+
+    .utility-box {
+      background: rgba(196,109,79,0.1);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 0.8rem 1rem;
+      margin: 0.6rem 0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .utility-box strong { color: var(--accent-blue); }
+
+    /* Card Demo */
+    .bs-card-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+
+    .bs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .bs-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glow);
+    }
+
+    .bs-card-header {
+      background: var(--accent-gradient);
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+    }
+
+    .bs-card-body {
+      padding: 1rem;
+    }
+
+    .bs-card-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .bs-btn {
+      display: inline-block;
+      background: var(--accent-gradient);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .bs-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .bs-btn-secondary {
+      background: rgba(79,117,102,0.2);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+
+    .bs-btn-secondary:hover {
+      background: rgba(79,117,102,0.3);
+    }
+
+    /* Alert Demo */
+    .bs-alert {
+      padding: 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      border-left: 4px solid;
+      font-size: 0.9rem;
+    }
+
+    .alert-info {
+      background: rgba(139,177,159,0.1);
+      border-left-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .alert-success {
+      background: rgba(86,239,160,0.1);
+      border-left-color: #56efa0;
+      color: #25a858;
+    }
+
+    /* Navbar Demo */
+    .bs-navbar-demo {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      margin: 1rem 0;
+      font-weight: 600;
+    }
+
+    .bs-navbar-demo span { font-size: 0.9rem; }
+
+    @media (max-width: 640px) {
+      .bs-col-4 { grid-column: span 6; }
+      .bs-col-6 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body data-section="bootstrap">
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="../index.html" class="back-btn">← Back</a>
+      <span class="page-breadcrumb">ePortfolio / <span>Bootstrap</span></span>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <div class="hero-badge">Section 4</div>
+    <h1><span class="gradient">Bootstrap</span> — The Responsive Framework</h1>
+    <p class="lead">Bootstrap is a powerful CSS framework that simplifies responsive web design through pre-built components, utility classes, and a 12-column grid system.</p>
+  </div>
+
+  <div class="page-content">
+
+    <!-- What is Bootstrap -->
+    <div class="content-card fade-in fade-in-1">
+      <h2>What is Bootstrap?</h2>
+      <p>
+        <strong>Bootstrap</strong> is an open-source front-end framework developed by Twitter (now X). 
+        It provides a collection of HTML, CSS, and JavaScript components that speed up web development 
+        by offering pre-designed, reusable elements and a responsive grid system.
+      </p>
+      <div class="info-box">
+        <strong>Key Benefit:</strong> Bootstrap allows developers to build responsive, professional-looking 
+        websites quickly without writing extensive custom CSS. It handles browser compatibility and 
+        mobile responsiveness automatically.
+      </div>
+      <p>
+        Instead of building layouts from scratch, developers can use Bootstrap's pre-configured 
+        classes and components like buttons, forms, navbars, cards, and modals out of the box.
+      </p>
+    </div>
+
+    <!-- Core Features -->
+    <div class="content-card fade-in fade-in-2">
+      <h2>Core Features of Bootstrap</h2>
+      
+      <h3>1. The 12-Column Grid System</h3>
+      <p>
+        Bootstrap uses a flexible 12-column grid system that automatically adjusts for different screen sizes. 
+        The grid is based on flexbox and makes responsive layouts easy to implement.
+      </p>
+      <pre><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"container"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"row"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"col-md-6"</span><span class="token-tag">&gt;</span>Half width on medium screens<span class="token-tag">&lt;/div&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"col-md-6"</span><span class="token-tag">&gt;</span>Half width on medium screens<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;/div&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></pre>
+
+      <p style="margin-top: 1.2rem;"><strong>Grid Demo:</strong> Here's how the 12-column grid works:</p>
+      <div class="demo-box">
+        <div class="demo-label">Bootstrap Grid Layout</div>
+        <div class="bs-grid-demo">
+          <div class="bs-col bs-col-12">Full Width (col-12)</div>
+          <div class="bs-col bs-col-6">Half (col-6)</div>
+          <div class="bs-col bs-col-6">Half (col-6)</div>
+          <div class="bs-col bs-col-4">Third (col-4)</div>
+          <div class="bs-col bs-col-4">Third (col-4)</div>
+          <div class="bs-col bs-col-4">Third (col-4)</div>
+          <div class="bs-col bs-col-3">Quarter (col-3)</div>
+          <div class="bs-col bs-col-3">Quarter (col-3)</div>
+          <div class="bs-col bs-col-3">Quarter (col-3)</div>
+          <div class="bs-col bs-col-3">Quarter (col-3)</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 2rem;">2. Responsive Breakpoints</h3>
+      <p>Bootstrap includes breakpoints for different device sizes:</p>
+      <ul>
+        <li><strong>xs</strong> — Extra small: &lt; 576px (mobile phones)</li>
+        <li><strong>sm</strong> — Small: ≥ 576px (landscape phones)</li>
+        <li><strong>md</strong> — Medium: ≥ 768px (tablets)</li>
+        <li><strong>lg</strong> — Large: ≥ 992px (desktops)</li>
+        <li><strong>xl</strong> — Extra large: ≥ 1200px (large desktops)</li>
+      </ul>
+
+      <h3 style="margin-top: 1.5rem;">3. Pre-built Components</h3>
+      <p>Bootstrap comes with ready-to-use components like:</p>
+      <ul>
+        <li>Buttons, forms, and input groups</li>
+        <li>Navbars, breadcrumbs, and pagination</li>
+        <li>Cards, modals, and dropdowns</li>
+        <li>Alerts, badges, and progress bars</li>
+        <li>Spinners, tooltips, and popovers</li>
+      </ul>
+    </div>
+
+    <!-- Bootstrap Components Demo -->
+    <div class="content-card fade-in fade-in-3">
+      <h2>Bootstrap Components in Action</h2>
+
+      <h3>Navbar (Navigation Bar)</h3>
+      <p>Bootstrap navbars are responsive and automatically collapse into a mobile menu on small screens.</p>
+      <div class="demo-box">
+        <div class="demo-label">Navbar Example</div>
+        <div class="bs-navbar-demo">
+          <strong>MyBrand</strong>
+          <span>Home • About • Services • Contact</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.5rem;">Cards</h3>
+      <p>Cards are flexible content containers with multiple variants and options.</p>
+      <div class="demo-box">
+        <div class="demo-label">Card Components</div>
+        <div class="bs-card-demo">
+          <div class="bs-card">
+            <div class="bs-card-header">Card Header</div>
+            <div class="bs-card-body">
+              <p>This is a Bootstrap card component used to display content in a structured container.</p>
+              <button class="bs-btn">Learn More</button>
+            </div>
+          </div>
+          <div class="bs-card">
+            <div class="bs-card-header">Feature Card</div>
+            <div class="bs-card-body">
+              <p>Cards can contain images, buttons, and various content types.</p>
+              <button class="bs-btn bs-btn-secondary">Secondary</button>
+            </div>
+          </div>
+          <div class="bs-card">
+            <div class="bs-card-header">Responsive Card</div>
+            <div class="bs-card-body">
+              <p>Bootstrap cards automatically adjust to screen size using the grid system.</p>
+              <button class="bs-btn">Explore</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.5rem;">Alerts</h3>
+      <p>Bootstrap alerts provide contextual feedback to users with predefined styles.</p>
+      <div class="demo-box">
+        <div class="demo-label">Alert Styles</div>
+        <div class="bs-alert alert-info">
+          <strong>ℹ Info:</strong> This is an informational message. Use it to convey important information to users.
+        </div>
+        <div class="bs-alert alert-success">
+          <strong>✓ Success:</strong> Operation completed successfully! Your changes have been saved.
+        </div>
+      </div>
+    </div>
+
+    <!-- Utility Classes -->
+    <div class="content-card fade-in fade-in-4">
+      <h2>Utility Classes</h2>
+      <p>
+        Bootstrap provides utility classes that apply common CSS properties without writing custom CSS. 
+        These utility-first classes speed up development significantly.
+      </p>
+      <pre><span class="token-comment">/* Margin & Padding */</span>
+<span class="token-selector">m-2</span>      <span class="token-comment">/* margin: 0.5rem (Bootstrap spacing scale) */</span>
+<span class="token-selector">p-3</span>      <span class="token-comment">/* padding: 1rem */</span>
+<span class="token-selector">mx-auto</span>   <span class="token-comment">/* margin: 0 auto (horizontal center) */</span>
+
+<span class="token-comment">/* Display & Visibility */</span>
+<span class="token-selector">d-flex</span>    <span class="token-comment">/* display: flex */</span>
+<span class="token-selector">d-none</span>    <span class="token-comment">/* display: none */</span>
+<span class="token-selector">d-md-block</span> <span class="token-comment">/* display: block on medium screens */</span>
+
+<span class="token-comment">/* Text & Colors */</span>
+<span class="token-selector">text-center</span>    <span class="token-comment">/* text-align: center */</span>
+<span class="token-selector">text-danger</span>    <span class="token-comment">/* color: red (semantic) */</span>
+<span class="token-selector">bg-light</span>       <span class="token-comment">/* background-color: light */</span></pre>
+
+      <div class="demo-box">
+        <div class="demo-label">Common Utility Classes</div>
+        <div class="utility-demo">
+          <div class="utility-box">
+            <strong>Spacing:</strong> m-3 (margin), p-2 (padding), mx-auto (center), gap-2 (gap)
+          </div>
+          <div class="utility-box">
+            <strong>Display:</strong> d-flex, d-grid, d-block, d-none, d-lg-flex (responsive)
+          </div>
+          <div class="utility-box">
+            <strong>Text:</strong> text-center, text-end, text-truncate, fw-bold (font-weight)
+          </div>
+          <div class="utility-box">
+            <strong>Colors:</strong> text-danger, text-success, bg-light, bg-dark, text-muted
+          </div>
+          <div class="utility-box">
+            <strong>Sizing:</strong> w-100, h-100, w-50 (width/height), mw-100 (max-width)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Bootstrap Matters -->
+    <div class="content-card fade-in fade-in-5">
+      <h2>Why Bootstrap Matters for Developers</h2>
+      <ul>
+        <li><strong>Speed:</strong> Build responsive websites in hours instead of days</li>
+        <li><strong>Consistency:</strong> Bootstrap ensures consistent styling across browsers and devices</li>
+        <li><strong>Responsive by Default:</strong> Mobile-first design is built into the framework</li>
+        <li><strong>Accessibility:</strong> Bootstrap components follow WCAG accessibility guidelines</li>
+        <li><strong>Customization:</strong> Easily customize Bootstrap with SCSS variables</li>
+        <li><strong>Large Ecosystem:</strong> Thousands of themes and plugins available</li>
+        <li><strong>Industry Standard:</strong> Bootstrap is widely used in professional development</li>
+      </ul>
+
+      <h3 style="margin-top: 1.5rem;">Bootstrap in the Full Stack</h3>
+      <p>
+        In full stack development, Bootstrap plays a critical role in the front-end layer:
+      </p>
+      <ul>
+        <li>Provides the structure and styling for user interfaces</li>
+        <li>Handles responsive design so applications work on all devices</li>
+        <li>Allows rapid prototyping and iteration with pre-built components</li>
+        <li>Integrates seamlessly with JavaScript for interactive features</li>
+        <li>Reduces the amount of custom CSS developers need to write</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>Learning Bootstrap:</strong> Mastering Bootstrap is essential for any web developer. 
+        It bridges the gap between raw HTML/CSS and modern web application development, allowing 
+        you to build professional interfaces quickly and efficiently.
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">Bootstrap 5</span>
+        <span class="tag">Grid System</span>
+        <span class="tag">Components</span>
+        <span class="tag">Utility Classes</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Mobile-First</span>
+        <span class="tag">CSS Framework</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Demo Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>View Live Demos</h3>
+      <p>Check out the complete Bootstrap projects:</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+        <a href="../examples/BOOTSTRAP/Task.html" target="_blank" class="doc-button">Weekly Timetable</a>
+        <a href="../examples/BOOTSTRAP/contact_me.html" target="_blank" class="doc-button">Contact Form</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documentation Section -->
+  <div class="documentation-section">
+    <div class="doc-container">
+      <h3>Documentation</h3>
+      <p>Access the complete Bootstrap documentation to review all concepts covered in this section.</p>
+      <a href="../PDFs/Bootstrap.pdf" target="_blank" class="doc-button">Open Documentation</a>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>&nbsp; 2026© sushanti sapkota &nbsp;|&nbsp;
+      <a href="../index.html">← Back to Portfolio</a>
+    </p>
+  </footer>
+
+  <script src="assignment-shared.js"></script>
+</body>
+</html>
